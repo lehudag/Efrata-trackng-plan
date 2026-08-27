@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Progress — Earth</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap');
+
+  :root{
+    --bg:#f6f2ec;
+    --card:#fdfcfa;
+    --border:#e8e2d8;
+    --text:#2c2416;
+    --text-soft:#7a6e5e;
+    --text-faint:#b0a898;
+    --terracotta:#b85c38;
+    --terracotta-soft:#f3e5dc;
+    --sage:#5e7a5e;
+    --sage-soft:#e4ebe4;
+    --ochre:#9e7e3a;
+    --ochre-soft:#f3ead6;
+    --shadow:0 1px 3px rgba(44,36,22,0.06),0 4px 12px rgba(44,36,22,0.04);
+    --shadow-hover:0 2px 6px rgba(44,36,22,0.08),0 8px 24px rgba(44,36,22,0.06);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.55;
+    padding:28px 16px 48px;
+    min-height:100vh;
+  }
+
+  .wrap{max-width:760px;margin:0 auto}
+
+  /* Header */
+  .top{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:32px;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--border);
+  }
+  .top-left h1{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:32px;
+    font-weight:700;
+    color:var(--text);
+    letter-spacing:-0.02em;
+    line-height:1.15;
+  }
+  .top-left p{
+    font-size:14px;
+    color:var(--text-soft);
+    margin-top:6px;
+  }
+  .top-actions{display:flex;gap:8px;flex-shrink:0}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:8px 16px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text-soft);
+    transition:all .2s ease;
+    font-family:inherit;
+  }
+  .btn:hover{background:var(--bg);color:var(--text);border-color:var(--text-faint)}
+  .btn-primary{background:var(--text);color:var(--card);border-color:var(--text)}
+  .btn-primary:hover{background:#3d3222}
+
+  /* Overall */
+  .overall{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px 24px;
+    margin-bottom:28px;
+    box-shadow:var(--shadow);
+  }
+  .overall-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .overall-title{font-size:14px;font-weight:600;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.08em}
+  .overall-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--text)}
+  .overall-track{height:8px;background:#ebe6dc;border-radius:4px;overflow:hidden;position:relative}
+  .overall-fill{height:100%;border-radius:4px;background:var(--terracotta);width:0%;transition:width .8s cubic-bezier(.22,1,.36,1)}
+  .overall-legend{display:flex;gap:20px;margin-top:12px;font-size:12px;color:var(--text-soft)}
+  .legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+
+  /* Person card */
+  .person{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    transition:box-shadow .25s ease;
+  }
+  .person:hover{box-shadow:var(--shadow-hover)}
+  .person-head{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:18px 22px;
+    cursor:pointer;
+    user-select:none;
+    position:relative;
+  }
+  .person-head::after{
+    content:'';
+    position:absolute;
+    bottom:0;left:22px;right:22px;
+    height:1px;
+    background:var(--border);
+    opacity:0;
+    transition:opacity .2s;
+  }
+  .person-head:hover::after{opacity:1}
+  .avatar{
+    width:44px;height:44px;
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Playfair Display',serif;
+    font-size:18px;font-weight:700;
+    color:#fff;
+    flex-shrink:0;
+    position:relative;
+    overflow:hidden;
+  }
+  .avatar::before{
+    content:'';
+    position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(255,255,255,0.18) 0%,transparent 60%);
+  }
+  .person-meta{flex:1;min-width:0}
+  .person-name{font-size:16px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .person-role{font-size:12px;color:var(--text-faint);margin-top:1px}
+  .person-stats{display:flex;gap:14px;margin-top:6px}
+  .p-stat{font-size:12px;color:var(--text-soft);display:flex;align-items:center;gap:4px}
+  .p-stat b{color:var(--text);font-weight:600}
+  .person-bar-wrap{
+    width:110px;height:6px;
+    background:#ebe6dc;border-radius:3px;
+    overflow:hidden;flex-shrink:0;
+  }
+  .person-bar-fill{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+  .person-pct{
+    font-size:13px;font-weight:600;
+    color:var(--text-soft);min-width:38px;text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+  .chevron{
+    width:18px;height:18px;
+    color:var(--text-faint);
+    transition:transform .3s cubic-bezier(.22,1,.36,1);
+    flex-shrink:0;
+  }
+  .chevron.open{transform:rotate(180deg)}
+
+  /* Days */
+  .days{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .4s cubic-bezier(.22,1,.36,1),opacity .3s;
+    opacity:0;
+  }
+  .days.open{
+    max-height:3000px;
+    opacity:1;
+  }
+  .days-inner{padding:6px 22px 20px}
+  .day{margin-top:18px}
+  .day:first-child{margin-top:4px}
+  .day-label{
+    font-size:11px;font-weight:600;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .day-label::after{
+    content:'';flex:1;height:1px;background:var(--border);
+  }
+
+  /* Task */
+  .task{
+    display:flex;align-items:flex-start;gap:12px;
+    padding:9px 12px;border-radius:10px;
+    cursor:pointer;
+    transition:background .15s ease;
+    margin-bottom:3px;
+  }
+  .task:hover{background:#f8f6f2}
+  .task.done .task-text{color:var(--text-faint);text-decoration:line-through}
+  .task.done:hover{background:var(--sage-soft)}
+  .cb{
+    width:20px;height:20px;flex-shrink:0;margin-top:1px;
+    transition:transform .15s ease;
+  }
+  .task:active .cb{transform:scale(0.92)}
+  .task-text{font-size:14px;color:var(--text);line-height:1.5;transition:color .2s}
+
+  /* Merge day */
+  .merge{
+    background:var(--ochre-soft);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-top:10px;
+    display:flex;align-items:center;gap:10px;
+    cursor:pointer;
+    transition:all .2s ease;
+    border:1px solid transparent;
+  }
+  .merge:hover{border-color:var(--ochre)}
+  .merge.done{background:var(--sage-soft)}
+  .merge.done:hover{border-color:var(--sage)}
+  .merge.done .merge-text{text-decoration:line-through;color:var(--text-faint)}
+  .merge-text{font-size:14px;font-weight:500;color:var(--text)}
+
+  /* Toast */
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+    background:var(--text);color:var(--card);
+    padding:10px 20px;border-radius:10px;
+    font-size:13px;font-weight:500;
+    box-shadow:var(--shadow-hover);
+    opacity:0;
+    transition:all .35s cubic-bezier(.22,1,.36,1);
+    pointer-events:none;z-index:100;
+    white-space:nowrap;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+  /* Modal */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(44,36,22,0.35);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;
+    padding:16px;
+  }
+  .modal-overlay.show{opacity:1;pointer-events:auto}
+  .modal{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:28px;max-width:420px;width:100%;
+    box-shadow:var(--shadow-hover);
+    transform:scale(0.96);transition:transform .25s cubic-bezier(.22,1,.36,1);
+  }
+  .modal-overlay.show .modal{transform:scale(1)}
+  .modal h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px}
+  .modal p{font-size:14px;color:var(--text-soft);line-height:1.6;margin-bottom:16px}
+  .modal textarea{
+    width:100%;min-height:90px;
+    border:1px solid var(--border);border-radius:10px;
+    padding:12px;font-size:13px;font-family:inherit;
+    resize:vertical;background:var(--bg);color:var(--text);
+  }
+  .modal textarea:focus{outline:none;border-color:var(--text-faint)}
+  .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+
+  @media(max-width:560px){
+    .top{flex-direction:column;align-items:flex-start}
+    .person-head{padding:16px 18px}
+    .days-inner{padding:6px 18px 18px}
+    .person-bar-wrap{width:70px}
+    .overall-top{flex-direction:column;align-items:flex-start;gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <div class="top-left">
+      <h1>Phase 2 Tracker</h1>
+      <p>Click tasks to mark complete. Share your progress with the team.</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn" onclick="exportState()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export
+      </button>
+      <button class="btn" onclick="showImport()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Import
+      </button>
+      <button class="btn btn-primary" onclick="copyLink()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        Share link
+      </button>
+    </div>
+  </div>
+
+  <div class="overall">
+    <div class="overall-top">
+      <span class="overall-title">Team progress</span>
+      <span class="overall-num" id="overall-num">0%</span>
+    </div>
+    <div class="overall-track">
+      <div class="overall-fill" id="overall-fill"></div>
+    </div>
+    <div class="overall-legend">
+      <span><span class="legend-dot" style="background:var(--terracotta)"></span><b id="legend-done">0</b> done</span>
+      <span><span class="legend-dot" style="background:#ebe6dc"></span><b id="legend-total">0</b> total</span>
+    </div>
+  </div>
+
+  <div id="people"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)hideModal()">
+  <div class="modal">
+    <h3 id="modal-title">Import progress</h3>
+    <p id="modal-desc">Paste the shared data below to load someone else's progress.</p>
+    <textarea id="modal-input" placeholder="Paste data here..."></textarea>
+    <div class="modal-actions">
+      <button class="btn" onclick="hideModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmImport()">Load data</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA=[
+  {id:"you",name:"You",role:"Cashier + Database",color:"#b85c38",
+    days:[
+      {label:"Day 1",tasks:["Complete database foundation","Auth + roles + RLS","Cashier Dashboard","Real DB connection","Empty/loading/error states","Verify foundation works"]},
+      {label:"Day 2",tasks:["Complete POS / New Sale screen","Real product data","Cart + quantities","Piece/carton","Calculator","Complete sale preparation"]},
+      {label:"Day 3",tasks:["Complete Checkout","Complete Receipt","Payment + credit","Invoice/no-invoice","Complete sale transaction"]},
+      {label:"Day 3 — Merge 1",merge:true,tasks:["Commit + push","Merge with Abeni + Frew","Test combined app","Fix integration problems together","Pull updated main"]},
+      {label:"Day 4",tasks:["Complete Sales History","Complete Sale Details","Real sales data","Search/filter","Full sale information","Historical prices","Empty/loading/error states"]},
+      {label:"Day 5",tasks:["Complete Customers","Customer Details","Customer Payment","Debt/remaining balance","Partial/full payment","Real DB updates"]},
+      {label:"Day 6",tasks:["Test complete cashier flow","Sale → inventory","Sale → debt","Payment → balance","Receipt","Help others with shared/backend issues"]},
+      {label:"Day 7 — Final",tasks:["Full Cashier testing","Database verification","Cross-role testing","Fix shared problems"]}
+    ]},
+  {id:"abeni",name:"Abeni",role:"Admin",color:"#7a5c9e",
+    days:[
+      {label:"Day 1",tasks:["Complete Admin Dashboard","Real DB connection","Empty/loading/error states","Dashboard calculations","Follow PRD"]},
+      {label:"Day 2",tasks:["Complete Inventory screen","Complete Customers screen","Real inventory data","Real customer data","Search/filter","Empty states","Match shared DB structure"]},
+      {label:"Day 3",tasks:["Complete Suppliers screen","Complete Sales History screen","Use Frew's supplier/receiving data","Use Cashier's sales data","Search/filter","Real DB data"]},
+      {label:"Day 3 — Merge 1",merge:true,tasks:["Commit + push","Merge with You + Frew","Test combined app","Fix integration problems together","Pull updated main"]},
+      {label:"Day 4",tasks:["Complete Reports screen","Sales report","Profit report","Inventory report","Debt report","Date filtering"]},
+      {label:"Day 5",tasks:["Complete Settings","Complete User Management","Business settings","User management","Roles/permissions","Admin controls","Real DB connection"]},
+      {label:"Day 6",tasks:["Complete Data Import screen","Products import","Customers import","Suppliers import","Opening stock","Opening debts"]},
+      {label:"Day 7 — Final",tasks:["Test every Admin screen","Verify reports","Verify permissions","Cross-role testing","Fix shared problems"]}
+    ]},
+  {id:"frew",name:"Frew",role:"Storekeeper",color:"#5e7a5e",
+    days:[
+      {label:"Day 1",tasks:["Complete Storekeeper Dashboard","Complete Inventory screen","All locations","Real DB data","Search/filter","Empty/loading/error states"]},
+      {label:"Day 2",tasks:["Complete Stock Receiving screen","Select/create supplier","Products + quantities","Cost + lot/expiry","Invoice image","Complete receiving"]},
+      {label:"Day 3",tasks:["Complete Stock Transfer","Complete Stock Adjustment","Location transfer","Quantity handling","Simple adjustment workflow","Real DB updates"]},
+      {label:"Day 3 — Merge 1",merge:true,tasks:["Commit + push","Merge with You + Abeni","Test combined app","Fix integration problems together","Pull updated main"]},
+      {label:"Day 4",tasks:["Complete Bulk Sale screen","Customer selection/creation","Products + quantities","Bulk pricing/discount","Payment/debt","Complete sale"]},
+      {label:"Day 5",tasks:["Complete Customers screen","Customer information","Sales/debt","Payments","Search","Real DB data"]},
+      {label:"Day 6",tasks:["Test all Storekeeper screens","Receiving → inventory","Transfer → inventory","Bulk sale → inventory","Customer debt/payment","FEFO"]},
+      {label:"Day 7 — Final",tasks:["Full Storekeeper testing","Inventory/FEFO verification","Permissions testing","Cross-role testing","Fix shared problems"]}
+    ]}
+];
+
+const checkedSvg=`<svg class="cb" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#5e7a5e"/><path d="M7 12l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const emptySvg=`<svg class="cb" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" stroke="#d4cfc5" stroke-width="1.5"/></svg>`;
+
+function loadState(){
+  try{
+    const h=location.hash.slice(1);
+    if(h){
+      const s=JSON.parse(atob(decodeURIComponent(h)));
+      history.replaceState(null,"",location.pathname+location.search);
+      return s;
+    }
+    const ls=localStorage.getItem("team_tracker_v2");
+    if(ls) return JSON.parse(ls);
+  }catch(e){}
+  return {};
+}
+function saveState(s){
+  localStorage.setItem("team_tracker_v2",JSON.stringify(s));
+}
+let state=loadState();
+
+function showToast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+function toggleTask(key,el){
+  state[key]=!state[key];
+  saveState(state);
+  render();
+}
+function togglePerson(id){
+  const d=document.getElementById("days-"+id);
+  const c=document.getElementById("chev-"+id);
+  const open=d.classList.toggle("open");
+  c.classList.toggle("open",open);
+}
+
+function render(){
+  const box=document.getElementById("people");
+  let total=0,done=0;
+  box.innerHTML="";
+
+  DATA.forEach(p=>{
+    let pt=0,pd=0;
+    p.days.forEach(d=>d.tasks.forEach((t,i)=>{
+      pt++;
+      if(state[p.id+"_"+d.label+"_"+i])pd++;
+    }));
+    total+=pt;done+=pd;
+    const pct=pt?Math.round(pd/pt*100):0;
+
+    const el=document.createElement("div");
+    el.className="person";
+    el.innerHTML=`
+      <div class="person-head" onclick="togglePerson('${p.id}')">
+        <div class="avatar" style="background:${p.color}">${p.name[0]}</div>
+        <div class="person-meta">
+          <div class="person-name">${p.name}</div>
+          <div class="person-role">${p.role}</div>
+          <div class="person-stats">
+            <span class="p-stat"><b>${pd}</b> done</span>
+            <span class="p-stat"><b>${pt-pd}</b> left</span>
+          </div>
+        </div>
+        <div class="person-bar-wrap"><div class="person-bar-fill" style="width:${pct}%;background:${p.color}"></div></div>
+        <span class="person-pct">${pct}%</span>
+        <svg id="chev-${p.id}" class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div id="days-${p.id}" class="days"><div class="days-inner">
+        ${p.days.map(d=>`
+          <div class="day">
+            <div class="day-label">${d.label}</div>
+            ${d.tasks.map((t,i)=>{
+              const k=p.id+"_"+d.label+"_"+i;
+              const ok=state[k];
+              if(d.merge&&i===0){
+                return `<div class="merge ${ok?'done':''}" onclick="toggleTask('${k}',this)">${ok?checkedSvg:emptySvg}<span class="merge-text">${t}</span></div>`;
+              }
+              return `<div class="task ${ok?'done':''}" onclick="toggleTask('${k}',this)">${ok?checkedSvg:emptySvg}<span class="task-text">${t}</span></div>`;
+            }).join("")}
+          </div>
+        `).join("")}
+      </div></div>`;
+    box.appendChild(el);
+  });
+
+  const op=total?Math.round(done/total*100):0;
+  document.getElementById("overall-fill").style.width=op+"%";
+  document.getElementById("overall-num").textContent=op+"%";
+  document.getElementById("legend-done").textContent=done;
+  document.getElementById("legend-total").textContent=total;
+}
+
+function exportState(){
+  const data=btoa(JSON.stringify(state));
+  navigator.clipboard.writeText(data).then(()=>showToast("Progress copied to clipboard"));
+}
+function showImport(){
+  document.getElementById("modal-title").textContent="Import progress";
+  document.getElementById("modal-desc").textContent="Paste the shared data string below to load someone else's progress.";
+  document.getElementById("modal-input").value="";
+  document.querySelector('.modal-actions .btn-primary').onclick=confirmImport;
+  document.getElementById("modal-overlay").classList.add("show");
+  setTimeout(()=>document.getElementById("modal-input").focus(),100);
+}
+function confirmImport(){
+  const v=document.getElementById("modal-input").value.trim();
+  if(!v){hideModal();return}
+  try{
+    const s=JSON.parse(atob(v));
+    state=s;saveState(state);render();
+    showToast("Progress loaded successfully");
+  }catch(e){showToast("Invalid data — check and try again");return}
+  hideModal();
+}
+function hideModal(){document.getElementById("modal-overlay").classList.remove("show")}
+
+function copyLink(){
+  const payload=btoa(JSON.stringify(state));
+  const url=location.origin+location.pathname+"#"+encodeURIComponent(payload);
+  navigator.clipboard.writeText(url).then(()=>showToast("Share link copied!"));
+}
+
+render();
+setTimeout(()=>togglePerson("you"),60);
+</script>
+</body>
+</html>
