@@ -15,11 +15,8 @@
     --text-soft:#7a6e5e;
     --text-faint:#b0a898;
     --terracotta:#b85c38;
-    --terracotta-soft:#f3e5dc;
     --sage:#5e7a5e;
-    --sage-soft:#e4ebe4;
     --ochre:#9e7e3a;
-    --ochre-soft:#f3ead6;
     --shadow:0 1px 3px rgba(44,36,22,0.06),0 4px 12px rgba(44,36,22,0.04);
     --shadow-hover:0 2px 6px rgba(44,36,22,0.08),0 8px 24px rgba(44,36,22,0.06);
   }
@@ -28,222 +25,168 @@
   html{scroll-behavior:smooth}
   body{
     font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    line-height:1.55;
-    padding:28px 16px 48px;
-    min-height:100vh;
+    background:var(--bg);color:var(--text);
+    line-height:1.55;padding:28px 16px 48px;min-height:100vh;
   }
+  .wrap{max-width:720px;margin:0 auto}
 
-  .wrap{max-width:760px;margin:0 auto}
-
-  /* Header */
   .top{
-    display:flex;
-    align-items:flex-end;
-    justify-content:space-between;
-    gap:16px;
-    margin-bottom:32px;
-    padding-bottom:20px;
-    border-bottom:1px solid var(--border);
+    display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+    margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border);
   }
   .top-left h1{
     font-family:'Playfair Display',Georgia,serif;
-    font-size:32px;
-    font-weight:700;
-    color:var(--text);
-    letter-spacing:-0.02em;
-    line-height:1.15;
+    font-size:32px;font-weight:700;letter-spacing:-0.02em;line-height:1.15;
   }
-  .top-left p{
-    font-size:14px;
-    color:var(--text-soft);
-    margin-top:6px;
-  }
+  .top-left p{font-size:14px;color:var(--text-soft);margin-top:6px}
   .top-actions{display:flex;gap:8px;flex-shrink:0}
   .btn{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    padding:8px 16px;
-    border-radius:8px;
-    font-size:13px;
-    font-weight:500;
-    cursor:pointer;
-    border:1px solid var(--border);
-    background:var(--card);
-    color:var(--text-soft);
-    transition:all .2s ease;
-    font-family:inherit;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;
+    cursor:pointer;border:1px solid var(--border);background:var(--card);
+    color:var(--text-soft);transition:all .2s ease;font-family:inherit;
   }
   .btn:hover{background:var(--bg);color:var(--text);border-color:var(--text-faint)}
   .btn-primary{background:var(--text);color:var(--card);border-color:var(--text)}
   .btn-primary:hover{background:#3d3222}
 
-  /* Overall */
   .overall{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:20px 24px;
-    margin-bottom:28px;
-    box-shadow:var(--shadow);
+    background:var(--card);border:1px solid var(--border);border-radius:12px;
+    padding:20px 24px;margin-bottom:28px;box-shadow:var(--shadow);
   }
   .overall-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
   .overall-title{font-size:14px;font-weight:600;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.08em}
-  .overall-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--text)}
-  .overall-track{height:8px;background:#ebe6dc;border-radius:4px;overflow:hidden;position:relative}
+  .overall-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700}
+  .overall-track{height:8px;background:#ebe6dc;border-radius:4px;overflow:hidden}
   .overall-fill{height:100%;border-radius:4px;background:var(--terracotta);width:0%;transition:width .8s cubic-bezier(.22,1,.36,1)}
   .overall-legend{display:flex;gap:20px;margin-top:12px;font-size:12px;color:var(--text-soft)}
   .legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
 
-  /* Person card */
   .person{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:14px;
-    margin-bottom:18px;
-    box-shadow:var(--shadow);
-    overflow:hidden;
+    background:var(--card);border:1px solid var(--border);border-radius:14px;
+    margin-bottom:18px;box-shadow:var(--shadow);overflow:hidden;
     transition:box-shadow .25s ease;
   }
   .person:hover{box-shadow:var(--shadow-hover)}
   .person-head{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    padding:18px 22px;
-    cursor:pointer;
-    user-select:none;
-    position:relative;
+    display:flex;align-items:center;gap:14px;padding:18px 22px;
+    cursor:pointer;user-select:none;position:relative;
   }
   .person-head::after{
-    content:'';
-    position:absolute;
-    bottom:0;left:22px;right:22px;
-    height:1px;
-    background:var(--border);
-    opacity:0;
-    transition:opacity .2s;
+    content:'';position:absolute;bottom:0;left:22px;right:22px;
+    height:1px;background:var(--border);opacity:0;transition:opacity .2s;
   }
   .person-head:hover::after{opacity:1}
   .avatar{
-    width:44px;height:44px;
-    border-radius:12px;
+    width:44px;height:44px;border-radius:12px;
     display:flex;align-items:center;justify-content:center;
-    font-family:'Playfair Display',serif;
-    font-size:18px;font-weight:700;
-    color:#fff;
-    flex-shrink:0;
-    position:relative;
-    overflow:hidden;
+    font-family:'Playfair Display',serif;font-size:18px;font-weight:700;
+    color:#fff;flex-shrink:0;position:relative;overflow:hidden;
   }
   .avatar::before{
-    content:'';
-    position:absolute;inset:0;
+    content:'';position:absolute;inset:0;
     background:linear-gradient(135deg,rgba(255,255,255,0.18) 0%,transparent 60%);
   }
   .person-meta{flex:1;min-width:0}
-  .person-name{font-size:16px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .person-name{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .person-role{font-size:12px;color:var(--text-faint);margin-top:1px}
   .person-stats{display:flex;gap:14px;margin-top:6px}
   .p-stat{font-size:12px;color:var(--text-soft);display:flex;align-items:center;gap:4px}
   .p-stat b{color:var(--text);font-weight:600}
   .person-bar-wrap{
-    width:110px;height:6px;
-    background:#ebe6dc;border-radius:3px;
+    width:110px;height:6px;background:#ebe6dc;border-radius:3px;
     overflow:hidden;flex-shrink:0;
   }
   .person-bar-fill{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.22,1,.36,1)}
   .person-pct{
-    font-size:13px;font-weight:600;
-    color:var(--text-soft);min-width:38px;text-align:right;
-    font-variant-numeric:tabular-nums;
+    font-size:13px;font-weight:600;color:var(--text-soft);
+    min-width:38px;text-align:right;font-variant-numeric:tabular-nums;
   }
   .chevron{
-    width:18px;height:18px;
-    color:var(--text-faint);
-    transition:transform .3s cubic-bezier(.22,1,.36,1);
-    flex-shrink:0;
+    width:18px;height:18px;color:var(--text-faint);
+    transition:transform .3s cubic-bezier(.22,1,.36,1);flex-shrink:0;
   }
   .chevron.open{transform:rotate(180deg)}
 
-  /* Days */
   .days{
-    max-height:0;
-    overflow:hidden;
+    max-height:0;overflow:hidden;
     transition:max-height .4s cubic-bezier(.22,1,.36,1),opacity .3s;
     opacity:0;
   }
-  .days.open{
-    max-height:3000px;
-    opacity:1;
+  .days.open{max-height:4000px;opacity:1}
+  .days-inner{padding:4px 22px 22px}
+
+  .day{
+    margin-top:16px;padding-top:16px;border-top:1px solid var(--border);
   }
-  .days-inner{padding:6px 22px 20px}
-  .day{margin-top:18px}
-  .day:first-child{margin-top:4px}
+  .day:first-child{border-top:none;padding-top:0;margin-top:0}
+
   .day-label{
-    font-size:11px;font-weight:600;
-    color:var(--text-faint);
-    text-transform:uppercase;
-    letter-spacing:0.1em;
-    margin-bottom:8px;
-    display:flex;align-items:center;gap:8px;
-  }
-  .day-label::after{
-    content:'';flex:1;height:1px;background:var(--border);
+    font-size:11px;font-weight:600;color:var(--text-faint);
+    text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;
   }
 
-  /* Task */
-  .task{
+  .main-task{
     display:flex;align-items:flex-start;gap:12px;
-    padding:9px 12px;border-radius:10px;
-    cursor:pointer;
-    transition:background .15s ease;
-    margin-bottom:3px;
-  }
-  .task:hover{background:#f8f6f2}
-  .task.done .task-text{color:var(--text-faint);text-decoration:line-through}
-  .task.done:hover{background:var(--sage-soft)}
-  .cb{
-    width:20px;height:20px;flex-shrink:0;margin-top:1px;
-    transition:transform .15s ease;
-  }
-  .task:active .cb{transform:scale(0.92)}
-  .task-text{font-size:14px;color:var(--text);line-height:1.5;transition:color .2s}
-
-  /* Merge day */
-  .merge{
-    background:var(--ochre-soft);
-    border-radius:10px;
-    padding:12px 14px;
-    margin-top:10px;
-    display:flex;align-items:center;gap:10px;
-    cursor:pointer;
-    transition:all .2s ease;
+    padding:12px 14px;border-radius:10px;
+    cursor:pointer;transition:all .15s ease;
     border:1px solid transparent;
   }
-  .merge:hover{border-color:var(--ochre)}
-  .merge.done{background:var(--sage-soft)}
-  .merge.done:hover{border-color:var(--sage)}
-  .merge.done .merge-text{text-decoration:line-through;color:var(--text-faint)}
-  .merge-text{font-size:14px;font-weight:500;color:var(--text)}
+  .main-task:hover{background:#f8f6f2;border-color:var(--border)}
+  .main-task.done .main-task-text{color:var(--text-faint);text-decoration:line-through}
+  .main-task.done:hover{background:#e8f0e8;border-color:#c5d4c5}
+  .cb{
+    width:20px;height:20px;flex-shrink:0;margin-top:2px;
+    transition:transform .15s ease;
+  }
+  .main-task:active .cb{transform:scale(0.92)}
+  .main-task-text{
+    font-size:15px;font-weight:500;color:var(--text);
+    line-height:1.45;transition:color .2s;
+  }
 
-  /* Toast */
+  .sub-list{
+    margin:6px 0 0 32px;padding:0;list-style:none;
+  }
+  .sub-list li{
+    font-size:13px;color:var(--text-soft);line-height:1.7;
+    position:relative;padding-left:16px;
+  }
+  .sub-list li::before{
+    content:'';position:absolute;left:0;top:9px;
+    width:5px;height:5px;border-radius:50%;background:var(--text-faint);
+    opacity:0.5;
+  }
+  .sub-list li.ready{
+    color:var(--sage);font-weight:500;
+  }
+  .sub-list li.ready::before{background:var(--sage);opacity:1}
+
+  .merge-day .main-task{
+    background:#f3ead6;
+  }
+  .merge-day .main-task:hover{
+    background:#ede0c8;border-color:var(--ochre);
+  }
+  .merge-day .main-task.done{
+    background:#e4ebe4;
+  }
+  .merge-day .main-task.done:hover{
+    background:#d8e4d8;border-color:var(--sage);
+  }
+
   .toast{
-    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+    position:fixed;bottom:24px;left:50%;
+    transform:translateX(-50%) translateY(80px);
     background:var(--text);color:var(--card);
     padding:10px 20px;border-radius:10px;
     font-size:13px;font-weight:500;
     box-shadow:var(--shadow-hover);
-    opacity:0;
-    transition:all .35s cubic-bezier(.22,1,.36,1);
-    pointer-events:none;z-index:100;
-    white-space:nowrap;
+    opacity:0;transition:all .35s cubic-bezier(.22,1,.36,1);
+    pointer-events:none;z-index:100;white-space:nowrap;
   }
   .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 
-  /* Modal */
   .modal-overlay{
     position:fixed;inset:0;background:rgba(44,36,22,0.35);
     display:flex;align-items:center;justify-content:center;
@@ -272,11 +215,11 @@
   @media(max-width:560px){
     .top{flex-direction:column;align-items:flex-start}
     .person-head{padding:16px 18px}
-    .days-inner{padding:6px 18px 18px}
+    .days-inner{padding:4px 18px 18px}
     .person-bar-wrap{width:70px}
-    .overall-top{flex-direction:column;align-items:flex-start;gap:8px}
   }
 </style>
+<base target="_blank">
 </head>
 <body>
 
@@ -284,7 +227,7 @@
   <div class="top">
     <div class="top-left">
       <h1>Phase 2 Tracker</h1>
-      <p>Click tasks to mark complete. Share your progress with the team.</p>
+      <p>Click a day's task to mark it done. Bullets are your verification checklist.</p>
     </div>
     <div class="top-actions">
       <button class="btn" onclick="exportState()">
@@ -324,7 +267,7 @@
 <div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)hideModal()">
   <div class="modal">
     <h3 id="modal-title">Import progress</h3>
-    <p id="modal-desc">Paste the shared data below to load someone else's progress.</p>
+    <p id="modal-desc">Paste the shared data string below to load someone else's progress.</p>
     <textarea id="modal-input" placeholder="Paste data here..."></textarea>
     <div class="modal-actions">
       <button class="btn" onclick="hideModal()">Cancel</button>
@@ -335,39 +278,36 @@
 
 <script>
 const DATA=[
-  {id:"you",name:"You",role:"Cashier + Database",color:"#b85c38",
-    days:[
-      {label:"Day 1",tasks:["Complete database foundation","Auth + roles + RLS","Cashier Dashboard","Real DB connection","Empty/loading/error states","Verify foundation works"]},
-      {label:"Day 2",tasks:["Complete POS / New Sale screen","Real product data","Cart + quantities","Piece/carton","Calculator","Complete sale preparation"]},
-      {label:"Day 3",tasks:["Complete Checkout","Complete Receipt","Payment + credit","Invoice/no-invoice","Complete sale transaction"]},
-      {label:"Day 3 — Merge 1",merge:true,tasks:["Commit + push","Merge with Abeni + Frew","Test combined app","Fix integration problems together","Pull updated main"]},
-      {label:"Day 4",tasks:["Complete Sales History","Complete Sale Details","Real sales data","Search/filter","Full sale information","Historical prices","Empty/loading/error states"]},
-      {label:"Day 5",tasks:["Complete Customers","Customer Details","Customer Payment","Debt/remaining balance","Partial/full payment","Real DB updates"]},
-      {label:"Day 6",tasks:["Test complete cashier flow","Sale → inventory","Sale → debt","Payment → balance","Receipt","Help others with shared/backend issues"]},
-      {label:"Day 7 — Final",tasks:["Full Cashier testing","Database verification","Cross-role testing","Fix shared problems"]}
-    ]},
-  {id:"abeni",name:"Abeni",role:"Admin",color:"#7a5c9e",
-    days:[
-      {label:"Day 1",tasks:["Complete Admin Dashboard","Real DB connection","Empty/loading/error states","Dashboard calculations","Follow PRD"]},
-      {label:"Day 2",tasks:["Complete Inventory screen","Complete Customers screen","Real inventory data","Real customer data","Search/filter","Empty states","Match shared DB structure"]},
-      {label:"Day 3",tasks:["Complete Suppliers screen","Complete Sales History screen","Use Frew's supplier/receiving data","Use Cashier's sales data","Search/filter","Real DB data"]},
-      {label:"Day 3 — Merge 1",merge:true,tasks:["Commit + push","Merge with You + Frew","Test combined app","Fix integration problems together","Pull updated main"]},
-      {label:"Day 4",tasks:["Complete Reports screen","Sales report","Profit report","Inventory report","Debt report","Date filtering"]},
-      {label:"Day 5",tasks:["Complete Settings","Complete User Management","Business settings","User management","Roles/permissions","Admin controls","Real DB connection"]},
-      {label:"Day 6",tasks:["Complete Data Import screen","Products import","Customers import","Suppliers import","Opening stock","Opening debts"]},
-      {label:"Day 7 — Final",tasks:["Test every Admin screen","Verify reports","Verify permissions","Cross-role testing","Fix shared problems"]}
-    ]},
-  {id:"frew",name:"Frew",role:"Storekeeper",color:"#5e7a5e",
-    days:[
-      {label:"Day 1",tasks:["Complete Storekeeper Dashboard","Complete Inventory screen","All locations","Real DB data","Search/filter","Empty/loading/error states"]},
-      {label:"Day 2",tasks:["Complete Stock Receiving screen","Select/create supplier","Products + quantities","Cost + lot/expiry","Invoice image","Complete receiving"]},
-      {label:"Day 3",tasks:["Complete Stock Transfer","Complete Stock Adjustment","Location transfer","Quantity handling","Simple adjustment workflow","Real DB updates"]},
-      {label:"Day 3 — Merge 1",merge:true,tasks:["Commit + push","Merge with You + Abeni","Test combined app","Fix integration problems together","Pull updated main"]},
-      {label:"Day 4",tasks:["Complete Bulk Sale screen","Customer selection/creation","Products + quantities","Bulk pricing/discount","Payment/debt","Complete sale"]},
-      {label:"Day 5",tasks:["Complete Customers screen","Customer information","Sales/debt","Payments","Search","Real DB data"]},
-      {label:"Day 6",tasks:["Test all Storekeeper screens","Receiving → inventory","Transfer → inventory","Bulk sale → inventory","Customer debt/payment","FEFO"]},
-      {label:"Day 7 — Final",tasks:["Full Storekeeper testing","Inventory/FEFO verification","Permissions testing","Cross-role testing","Fix shared problems"]}
-    ]}
+  {id:"you",name:"You",role:"Cashier + Database",color:"#b85c38",days:[
+    {label:"Day 1",task:"Database + Cashier Dashboard",subs:["Complete database foundation","Auth + roles + RLS","Cashier Dashboard","Real DB connection","Empty/loading/error states","Verify foundation works"]},
+    {label:"Day 2",task:"POS / New Sale",subs:["Complete screen","Real product data","Cart + quantities","Piece/carton","Calculator","Complete sale preparation"]},
+    {label:"Day 3",task:"Checkout + Receipt",subs:["Complete Checkout","Complete Receipt","Payment + credit","Invoice/no-invoice","Complete sale transaction","READY FOR MERGE"]},
+    {label:"Day 3 — Merge 1",task:"Merge 1",merge:true,subs:["Commit + push","Merge with Abeni + Frew","Test combined app","Fix integration problems together","Pull updated main"]},
+    {label:"Day 4",task:"Sales History + Sale Details",subs:["Complete both screens","Real sales data","Search/filter","Full sale information","Historical prices","Empty/loading/error states"]},
+    {label:"Day 5",task:"Customers",subs:["Complete Customers","Customer Details","Customer Payment","Debt/remaining balance","Partial/full payment","Real DB updates"]},
+    {label:"Day 6",task:"Cashier Integration",subs:["Test complete cashier flow","Sale → inventory","Sale → debt","Payment → balance","Receipt","Help others with shared/backend issues"]},
+    {label:"Day 7 — Final",task:"Final",subs:["Full Cashier testing","Database verification","Cross-role testing","Fix shared problems","READY FOR FINAL MERGE"]}
+  ]},
+  {id:"abeni",name:"Abeni",role:"Admin",color:"#7a5c9e",days:[
+    {label:"Day 1",task:"Admin Dashboard",subs:["Complete entire screen","Real DB connection","Empty/loading/error states","Dashboard calculations","Follow PRD","READY FOR MERGE"]},
+    {label:"Day 2",task:"Inventory + Customers",subs:["Complete both screens","Real inventory data","Real customer data","Search/filter","Empty states","Match shared DB structure"]},
+    {label:"Day 3",task:"Suppliers + Sales History",subs:["Complete both screens","Use Frew's supplier/receiving data","Use Cashier's sales data","Search/filter","Real DB data","READY FOR MERGE"]},
+    {label:"Day 3 — Merge 1",task:"Merge 1",merge:true,subs:["Commit + push","Merge with You + Frew","Test combined app","Fix integration problems together","Pull updated main"]},
+    {label:"Day 4",task:"Reports",subs:["Complete entire screen","Sales","Profit","Inventory","Debt","Date filtering"]},
+    {label:"Day 5",task:"Settings + User Management",subs:["Complete both screens","Business settings","User management","Roles/permissions","Admin controls","Real DB connection"]},
+    {label:"Day 6",task:"Data Import",subs:["Complete entire screen","Products","Customers","Suppliers","Opening stock","Opening debts"]},
+    {label:"Day 7 — Final",task:"Final",subs:["Test every Admin screen","Verify reports","Verify permissions","Cross-role testing","Fix shared problems","READY FOR FINAL MERGE"]}
+  ]},
+  {id:"frew",name:"Frew",role:"Storekeeper",color:"#5e7a5e",days:[
+    {label:"Day 1",task:"Storekeeper Dashboard + Inventory",subs:["Complete both screens","All locations","Real DB data","Search/filter","Empty/loading/error states","READY FOR MERGE"]},
+    {label:"Day 2",task:"Stock Receiving",subs:["Complete entire screen","Select/create supplier","Products + quantities","Cost + lot/expiry","Invoice image","Complete receiving"]},
+    {label:"Day 3",task:"Stock Transfer + Stock Adjustment",subs:["Complete both screens","Location transfer","Quantity handling","Simple adjustment workflow","Real DB updates","READY FOR MERGE"]},
+    {label:"Day 3 — Merge 1",task:"Merge 1",merge:true,subs:["Commit + push","Merge with You + Abeni","Test combined app","Fix integration problems together","Pull updated main"]},
+    {label:"Day 4",task:"Bulk Sale",subs:["Complete entire screen","Customer selection/creation","Products + quantities","Bulk pricing/discount","Payment/debt","Complete sale"]},
+    {label:"Day 5",task:"Customers",subs:["Complete entire screen","Customer information","Sales/debt","Payments","Search","Real DB data"]},
+    {label:"Day 6",task:"Storekeeper Integration",subs:["Test all Storekeeper screens","Receiving → inventory","Transfer → inventory","Bulk sale → inventory","Customer debt/payment","FEFO"]},
+    {label:"Day 7 — Final",task:"Final",subs:["Full Storekeeper testing","Inventory/FEFO verification","Permissions testing","Cross-role testing","Fix shared problems","READY FOR FINAL MERGE"]}
+  ]}
 ];
 
 const checkedSvg=`<svg class="cb" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#5e7a5e"/><path d="M7 12l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -386,9 +326,7 @@ function loadState(){
   }catch(e){}
   return {};
 }
-function saveState(s){
-  localStorage.setItem("team_tracker_v2",JSON.stringify(s));
-}
+function saveState(s){localStorage.setItem("team_tracker_v2",JSON.stringify(s));}
 let state=loadState();
 
 function showToast(msg){
@@ -416,10 +354,11 @@ function render(){
 
   DATA.forEach(p=>{
     let pt=0,pd=0;
-    p.days.forEach(d=>d.tasks.forEach((t,i)=>{
+    p.days.forEach((d,i)=>{
       pt++;
-      if(state[p.id+"_"+d.label+"_"+i])pd++;
-    }));
+      const k=p.id+"_"+i;
+      if(state[k]) pd++;
+    });
     total+=pt;done+=pd;
     const pct=pt?Math.round(pd/pt*100):0;
 
@@ -441,19 +380,26 @@ function render(){
         <svg id="chev-${p.id}" class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div id="days-${p.id}" class="days"><div class="days-inner">
-        ${p.days.map(d=>`
-          <div class="day">
+        ${p.days.map((d,di)=>{
+          const k=p.id+"_"+di;
+          const ok=state[k];
+          const mergeClass=d.merge?"merge-day":"";
+          const subItems=d.subs.map(s=>{
+            const isReady=s.toUpperCase().includes("READY FOR");
+            return `<li class="${isReady?'ready':''}">${s}</li>`;
+          }).join("");
+          return `
+          <div class="day ${mergeClass}">
             <div class="day-label">${d.label}</div>
-            ${d.tasks.map((t,i)=>{
-              const k=p.id+"_"+d.label+"_"+i;
-              const ok=state[k];
-              if(d.merge&&i===0){
-                return `<div class="merge ${ok?'done':''}" onclick="toggleTask('${k}',this)">${ok?checkedSvg:emptySvg}<span class="merge-text">${t}</span></div>`;
-              }
-              return `<div class="task ${ok?'done':''}" onclick="toggleTask('${k}',this)">${ok?checkedSvg:emptySvg}<span class="task-text">${t}</span></div>`;
-            }).join("")}
-          </div>
-        `).join("")}
+            <div class="main-task ${ok?'done':''}" onclick="toggleTask('${k}',this)">
+              ${ok?checkedSvg:emptySvg}
+              <div style="flex:1;min-width:0">
+                <div class="main-task-text">${d.task}</div>
+                <ul class="sub-list">${subItems}</ul>
+              </div>
+            </div>
+          </div>`;
+        }).join("")}
       </div></div>`;
     box.appendChild(el);
   });
